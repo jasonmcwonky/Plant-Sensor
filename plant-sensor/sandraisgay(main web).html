@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>Dashboard | PlantSense</title>
 
@@ -16,7 +16,7 @@
     <aside class="sidebar">
 
         <div class="logo">
-            🌱 PlantSense
+            🌱 Plant Control Panel
         </div>
 
         <nav class="nav-menu">
@@ -38,13 +38,21 @@
     <main class="main-content">
 
         <header class="topbar">
-            <h2>Dashboard</h2>
-        </header>
+    <h2>Dashboard</h2>
+    <div style="display:flex; align-items:center; gap:12px;">
+        <label class="chip" style="cursor:pointer;">
+            🎨 Background
+            <input type="color" id="bgColor" value="#f8f9fa"
+                   style="width:24px; height:24px; border:none; padding:0; background:none; cursor:pointer;">
+        </label>
+        <span id="arduinoStatus" class="chip">Connecting…</span>
+    </div>
+</header>
 
 
         <section class="page">
 
-            <!-- PLANT STATUS -->
+            <!-- PLANT STATUS (the plant mascot is added here by fx.js) -->
             <div class="hero">
 
                 <h1>Plant Overview</h1>
@@ -69,7 +77,6 @@
 
             <!-- SENSOR CARDS -->
             <div class="cards">
-
 
                 <!-- SOIL MOISTURE -->
                 <div class="card">
@@ -170,24 +177,12 @@
                     Manually activate the pump.
                 </p>
 
-                <br>
-
                 <button
-    id="connectArduinoButton"
-    class="primary-button"
-    type="button"
->
-    🔌 Connect Arduino
-</button>
-
-<br><br>
-
-<button
-    class="primary-button"
-    onclick="waterPlant()"
->
-    💧 Water Plant
-</button>
+                    class="primary-button"
+                    onclick="waterPlant()"
+                >
+                    💧 Water Plant
+                </button>
 
             </div>
 
@@ -216,6 +211,7 @@
 
 
     <script src="script.js"></script>
+    <script src="fx.js"></script>
 
 </body>
 
