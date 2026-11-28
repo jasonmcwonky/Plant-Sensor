@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <title>About | PlantSense</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* Page-specific styles (uses the same colors as the rest of the site) */
+      :root {
+        --red: #c5221f;
+        --red-bg: #fce8e6;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --red: #f28b82;
+          --red-bg: #4a2724;
+        }
+      }
+
+      section[id] {
+        scroll-margin-top: 80px;
+        margin-top: 32px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        color: var(--on-bg, var(--text));
+      }
+
+      .section-title .num {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--surface-tonal);
+        color: var(--blue-on-tonal);
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      .subtitle {
+        margin: 24px 0 12px;
+        font-size: 1.0625rem;
+        font-weight: 500;
+        color: var(--on-bg, var(--text));
+      }
+
+      /* quick links */
+      .quick-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .quick-links a {
+        display: inline-flex;
+        align-items: center;
+        height: 36px;
+        padding: 0 16px;
+        border: 1px solid var(--outline);
+        border-radius: 18px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition:
+          background-color 0.2s,
+          transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      @media (hover: hover) {
+        .quick-links a:hover {
+          background: var(--surface-tonal);
+          transform: translateY(-2px);
+        }
+      }
+
+      /* grids */
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .info-grid.two {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .info-card .icon {
+        font-size: 2rem;
+        line-height: 1;
+        margin-bottom: 12px;
+        display: block;
+      }
+      .info-card h3 {
+        color: var(--text);
+        font-size: 1.0625rem;
+        margin-bottom: 6px;
+      }
+      .info-card p {
+        font-size: 0.9375rem;
+        margin: 0;
+      }
+
+      /* data flow */
+      .flow {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .flow .step {
+        flex: 1;
+        padding: 16px 8px;
+        border-radius: 16px;
+        background: var(--surface-tonal);
+        color: var(--blue-on-tonal);
+        text-align: center;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .flow .step span {
+        display: block;
+        font-size: 1.5rem;
+        margin-bottom: 4px;
+      }
+      .flow .arrow {
+        align-self: center;
+        color: var(--text-2);
+        font-size: 1.25rem;
+      }
+
+      .flow-note {
+        margin-top: 12px;
+        font-size: 0.875rem;
+      }
+
+      /* FAQ accordion */
+      details.faq {
+        margin-bottom: 8px;
+        padding: 0 20px;
+        border: 1px solid var(--outline);
+        border-radius: 16px;
+        background: var(--surface);
+        transition: background-color 0.2s;
+      }
+
+      details.faq[open] {
+        background: var(--surface-tonal);
+      }
+
+      details.faq summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 56px;
+        list-style: none;
+        cursor: pointer;
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      details.faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.faq summary::after {
+        content: "+";
+        flex: none;
+        font-size: 1.5rem;
+        font-weight: 400;
+        color: var(--blue);
+        transition: transform 0.25s;
+      }
+
+      details.faq[open] summary::after {
+        transform: rotate(45deg);
+      }
+      details.faq p {
+        padding: 0 0 18px;
+        color: var(--text);
+      }
+
+      /* creators */
+      .creator {
+        text-align: center;
+        padding: 32px 24px;
+      }
+
+      .avatar {
+        display: grid;
+        place-items: center;
+        width: 88px;
+        height: 88px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        background: var(--blue);
+        color: #fff;
+        font-size: 2.25rem;
+        font-weight: 500;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .avatar {
+          color: #202124;
+        }
+      }
+
+      .creator h3 {
+        font-size: 1.5rem;
+        color: var(--text);
+      }
+
+      /* hazards */
+      .safety-card {
+        border-radius: 24px;
+        padding: 24px;
+      }
+      .safety-card h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.125rem;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .safety-card ul {
+        list-style: none;
+        display: grid;
+        gap: 12px;
+      }
+      .safety-card li {
+        display: flex;
+        gap: 12px;
+        font-size: 0.9375rem;
+        color: var(--text);
+      }
+      .safety-card li span.i {
+        flex: none;
+      }
+
+      .safety-card.hazard {
+        background: var(--amber-bg);
+        border-color: transparent;
+      }
+      .safety-card.avoid {
+        background: var(--red-bg);
+        border-color: transparent;
+      }
+
+      .footer-note {
+        margin: 40px 0 16px;
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--on-bg, var(--text-2));
+      }
+
+      @media (max-width: 860px) {
+        .info-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .info-grid,
+        .info-grid.two {
+          grid-template-columns: 1fr;
+        }
+
+        .flow {
+          flex-direction: column;
+        }
+        .flow .arrow {
+          transform: rotate(90deg);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">🌱 Plant Control Panel</div>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-item"> 🏠 Dashboard </a>
+
+        <a href="settings.html" class="nav-item"> ⚙️ Settings </a>
+
+        <a href="info.html" class="nav-item active"> ℹ️ About </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="topbar">
+        <h2>About</h2>
+      </header>
+
+      <div class="page">
+        <!-- INTRO -->
+        <div class="hero">
+          <h1>Meet The Plant Care System</h1>
+
+          <p>A plant that waters itself, and tells you how it feels.</p>
+
+          <div class="quick-links">
+            <a href="#what">What is it?</a>
+            <a href="#built">How it's built</a>
+            <a href="#faq">FAQ</a>
+            <a href="#creators">Creators</a>
+            <a href="#safety">Stay safe</a>
+          </div>
+        </div>
+
+        <!-- 1. WHAT IS IT -->
+        <section id="what">
+          <h2 class="section-title">
+            <span class="num">1</span> What is the Plant Control Panel?
+          </h2>
+
+          <div class="card" style="margin-bottom: 16px">
+            <p style="color: var(--text); font-size: 1rem">
+              It is a smart watering system for a potted plant. It checks how
+              wet the soil is, gives the plant a drink by itself when the soil
+              gets too dry, and shows everything live on this website.
+              Forgetting to water, or watering too much, is one of the most
+              common ways houseplants struggle. It takes care of it for you.
+            </p>
+          </div>
+
+          <div class="info-grid">
+            <div class="card info-card">
+              <span class="icon">🌱</span>
+              <h3>It senses</h3>
+              <p>A probe in the soil measures how wet it is.</p>
+            </div>
+
+            <div class="card info-card">
+              <span class="icon">💧</span>
+              <h3>It waters</h3>
+              <p>A small pump gives the plant a drink when it's thirsty.</p>
+            </div>
+
+            <div class="card info-card">
+              <span class="icon">📊</span>
+              <h3>It shows</h3>
+              <p>
+                The dashboard shows the readings, the pump, and a plant buddy
+                whose face shows how the plant feels.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. HOW IT'S BUILT -->
+        <section id="built">
+          <h2 class="section-title">
+            <span class="num">2</span> How is it built?
+          </h2>
+
+          <h3 class="subtitle">The hardware</h3>
+
+          <div class="info-grid">
+            <div class="card info-card">
+              <span class="icon">🧠</span>
+              <h3>Arduino Uno</h3>
+              <p>
+                The brain. A tiny computer that reads the sensor and decides
+                when to switch the pump on.
+              </p>
+            </div>
+
+            <div class="card info-card">
+              <span class="icon">🌿</span>
+              <h3>Soil moisture sensor</h3>
+              <p>
+                Two metal prongs go in the soil. Wetter soil carries electricity
+                better, and the sensor turns that into a number.
+              </p>
+            </div>
+
+            <div class="card info-card">
+              <span class="icon">🔀</span>
+              <h3>Relay module</h3>
+              <p>
+                An electronic switch. The Arduino is too small to run a pump
+                itself, so it flips the relay, and the relay turns the pump on
+                and off.
+              </p>
+            </div>
+
+            <div class="card info-card">
+              <span class="icon">⛲</span>
+              <h3>Water pump</h3>
+              <p>
+                A small submersible pump that pushes water from a container to
+                the plant.
+              </p>
+            </div>
+
+            <div class="card info-card">
+              <span class="icon">🔋</span>
+              <h3>Battery pack</h3>
+              <p>
+                Four AA batteries power the pump on their own, so it doesn't
+                overload the Arduino.
+              </p>
+            </div>
+
+            <div class="card info-card">
+              <span class="icon">🔌</span>
+              <h3>USB cable</h3>
+              <p>
+                Powers the Arduino and carries its messages to the computer.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="subtitle">The software</h3>
+
+          <div class="info-grid two">
+            <div class="card info-card">
+              <span class="icon">🖥️</span>
+              <h3>Node.js server</h3>
+              <p>
+                A small program on the computer. It listens to the Arduino over
+                USB and passes the messages to this website instantly.
+              </p>
+            </div>
+
+            <div class="card info-card">
+              <span class="icon">🌐</span>
+              <h3>Web dashboard</h3>
+              <p>
+                The page you're looking at, built with HTML, CSS and JavaScript.
+                It updates live as the readings change.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="subtitle">How the information travels</h3>
+
+          <div class="card">
+            <div class="flow">
+              <div class="step"><span>🌱</span>Sensor</div>
+              <div class="arrow">→</div>
+              <div class="step"><span>🧠</span>Arduino</div>
+              <div class="arrow">→</div>
+              <div class="step"><span>🔌</span>USB</div>
+              <div class="arrow">→</div>
+              <div class="step"><span>🖥️</span>Server</div>
+              <div class="arrow">→</div>
+              <div class="step"><span>📱</span>Dashboard</div>
+            </div>
+
+            <p class="flow-note">
+              Commands like "Water Plant" travel the same road in the opposite
+              direction, from the dashboard back to the pump.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. FAQ -->
+        <section id="faq">
+          <h2 class="section-title">
+            <span class="num">3</span> Common questions
+          </h2>
+
+          <details class="faq">
+            <summary>How does it know when to water?</summary>
+            <p>
+              On the Settings page you choose a moisture threshold. When the
+              soil reading drops below it, and the system is in Automatic mode,
+              the pump runs to give the plant a drink. You also choose how much
+              water each watering gives.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>
+              What's the difference between Automatic and Manual mode?
+            </summary>
+            <p>
+              In Automatic mode, It waters by itself whenever the soil gets too
+              dry. In Manual mode, it only waters when you press the Water Plant
+              button.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>What do the plant's faces mean?</summary>
+            <p>
+              A smiling, bouncing plant is healthy. A worried plant with a sweat
+              drop is getting dry. A sad, wilted plant with cracked soil is dry
+              and needs water. When rain falls on it, the pump is running.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>
+              The page says "Lost connection to server". What now?
+            </summary>
+            <p>
+              The website talks to the Arduino through a small program on the
+              computer. If that program stops, the page shows this message and
+              keeps trying to reconnect on its own. Check that the server is
+              running and the USB cable is plugged in.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>Why might the sensor need replacing someday?</summary>
+            <p>
+              This type of sensor works by passing a tiny electric current
+              through the soil, which slowly corrodes the metal prongs. When
+              that happens, the readings stop changing. A capacitive sensor
+              doesn't corrode and lasts much longer, which would be a good
+              upgrade.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>Can it water any plant?</summary>
+            <p>
+              It's built for a single small potted plant. Different plants like
+              different amounts of water: a cactus likes dry soil and a fern
+              likes it damp, so choose the threshold to match your plant.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>Can I change how the website looks?</summary>
+            <p>
+              Yes! Use the 🎨 Background button at the top to pick your own
+              color, and press Reset to go back to the default. Your choice is
+              remembered on this device.
+            </p>
+          </details>
+        </section>
+
+        <!-- 4. CREATORS -->
+        <section id="creators">
+          <h2 class="section-title"><span class="num">4</span> The creators</h2>
+
+          <div class="info-grid two">
+            <div class="card creator">
+              <div class="avatar">J</div>
+              <h3>Jason</h3>
+              <p>Creator</p>
+            </div>
+
+            <div class="card creator">
+              <div class="avatar">S</div>
+              <h3>Sumo</h3>
+              <p>Creator</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. HAZARDS -->
+        <section id="safety">
+          <h2 class="section-title">
+            <span class="num">5</span> Hazards and things to avoid
+          </h2>
+
+          <p style="margin-bottom: 16px; color: var(--on-bg, var(--text-2))">
+            Plant Control Panel runs on low voltage (batteries and USB), but
+            good habits still matter.
+          </p>
+
+          <div class="info-grid two">
+            <div class="card safety-card hazard">
+              <h3>⚠️ Hazards</h3>
+              <ul>
+                <li>
+                  <span class="i">💧</span
+                  ><span
+                    ><b>Water and electronics don't mix.</b> Keep the Arduino,
+                    relay, battery pack and wires dry.</span
+                  >
+                </li>
+                <li>
+                  <span class="i">🔋</span
+                  ><span
+                    ><b>Batteries.</b> Never short the terminals or mix old and
+                    new ones. Remove them if they leak or feel warm.</span
+                  >
+                </li>
+                <li>
+                  <span class="i">🔥</span
+                  ><span
+                    ><b>Dry pump.</b> The pump must sit in water when it runs.
+                    Running dry can burn it out.</span
+                  >
+                </li>
+                <li>
+                  <span class="i">🔗</span
+                  ><span
+                    ><b>Loose wires.</b> A wire that slips out of place can
+                    short or make the project act strangely.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="card safety-card avoid">
+              <h3>🚫 Try not to</h3>
+              <ul>
+                <li>
+                  <span class="i">🚿</span
+                  ><span>Pour or splash water over the circuit board.</span>
+                </li>
+                <li>
+                  <span class="i">✋</span
+                  ><span>Touch or move wires while the system is on.</span>
+                </li>
+                <li>
+                  <span class="i">🪴</span
+                  ><span
+                    >Overwater. More isn't better, so set the threshold and
+                    amount for your plant.</span
+                  >
+                </li>
+                <li>
+                  <span class="i">🧂</span
+                  ><span
+                    >Put salt, sugar or fertilizer in the water tank. It
+                    corrodes the sensor and can clog the pump.</span
+                  >
+                </li>
+                <li>
+                  <span class="i">🔌</span
+                  ><span>Unplug the USB while the pump is running.</span>
+                </li>
+                <li>
+                  <span class="i">🏠</span
+                  ><span
+                    >Connect it to wall-outlet power. It's designed for
+                    batteries and USB only.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <p class="footer-note">
+          🌱 Plant Control Panel · Made for the STEAM Fair by Jason and Sumo
+        </p>
+      </div>
+    </main>
+
+    <script src="fx.js"></script>
+  </body>
+</html>
